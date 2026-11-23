@@ -1,0 +1,523 @@
+Bloque 1. Navegación y consulta del sistema
+Ejercicio 1. Primeros pasos con la terminal
+Escribe los siguientes comandos, uno por uno:
+ls
+ls -a
+ls -l
+man ls
+clear
+history
+¿Qué hace cada uno?
+ls: muestra los archivos y carpetas del directorio actual.
+ls -a: muestra también los archivos ocultos.
+ls -l: muestra permisos, propietario, tamaño y fecha.
+man ls: abre el manual de ls. Pulsa q para salir.
+clear: limpia la pantalla.
+history: muestra los comandos utilizados anteriormente.
+Ejercicio 2. Crear la estructura de trabajo
+Primero, crea la carpeta principal y entra en ella:
+mkdir ~/practica_bash
+cd ~/practica_bash
+Ahora crea las carpetas y subcarpetas:
+mkdir documentos scripts copias temporal
+mkdir documentos/texto documentos/informes
+Comprueba el resultado:
+tree ~/practica_bash
+Si tree no está instalado en Ubuntu, puedes instalarlo con:
+sudo apt update
+sudo apt install tree
+La estructura debe quedar así:
+practica_bash/
+├── documentos/
+│   ├── texto/
+│   └── informes/
+├── scripts/
+├── copias/
+└── temporal/
+Ejercicio 3. Moverse entre directorios
+Partimos de practica_bash. Ejecuta cada comando en orden:
+cd documentos
+cd texto
+cd ~/practica_bash
+cd documentos/informes
+cd ~
+cd /home/USUARIO/practica_bash
+ls
+Importante: en el último comando, sustituye USUARIO por tu nombre de usuario de Ubuntu. Para averiguarlo, ejecuta whoami. Si tu directorio personal tiene una ruta diferente, utiliza la que te muestre echo "$HOME".
+La idea es aprender la diferencia entre una ruta relativa, como documentos/informes, y una ruta absoluta, que empieza desde la raíz o indica la ubicación completa.
+Ejercicio 4. Consultar y descubrir comandos
+Ejecuta:
+man mkdir
+man cp
+man mv
+history
+Pulsa q para salir de cada manual.
+Los comandos que has usado para crear y recorrer la estructura son principalmente:
+mkdir: crear directorios.
+cd: cambiar de directorio.
+tree y ls: consultar el contenido.
+man: consultar manuales.
+history: consultar el historial.
+Bloque 2. Creación, edición y consulta de archivos
+Ejercicio 5. Crear archivos vacíos
+Sitúate en la carpeta principal:
+cd ~/practica_bash
+Crea los archivos de texto:
+touch documentos/texto/apuntes.txt
+touch documentos/texto/tareas.txt
+touch documentos/texto/resumen.txt
+touch documentos/informes/informe1.txt
+touch documentos/informes/informe2.txt
+Comprueba que existen:
+ls documentos/texto
+ls documentos/informes
+touch crea archivos vacíos si todavía no existen.
+Ejercicio 6. Escribir contenido desde la terminal
+Entra en la carpeta donde está apuntes.txt:
+cd ~/practica_bash/documentos/texto
+Añade las tres líneas, cambiando el nombre y la fecha por los tuyos:
+echo "Mi primera práctica de Bash" > apuntes.txt
+echo "Tu nombre" >> apuntes.txt
+echo "Fecha: 20/10/2026" >> apuntes.txt
+Muestra el contenido:
+cat apuntes.txt
+Añade una cuarta línea sin borrar lo anterior:
+echo "Práctica de comandos de Linux" >> apuntes.txt
+cat apuntes.txt
+Diferencia importante:
+> escribe desde cero y reemplaza el contenido anterior.
+>> añade contenido al final sin borrar lo anterior.
+cat muestra el contenido del archivo.
+Ejercicio 7. Editar un archivo con Nano
+Abre tareas.txt:
+nano ~/practica_bash/documentos/texto/tareas.txt
+Escribe, por ejemplo, estas cinco tareas:
+1. Estudiar Bash.
+2. Hacer los ejercicios.
+3. Repasar los comandos.
+4. Practicar los scripts.
+5. Revisar los apuntes.
+Para guardar y salir:
+Pulsa Ctrl + O.
+Pulsa Enter para confirmar el nombre.
+Pulsa Ctrl + X para salir.
+Comprueba el contenido:
+cat ~/practica_bash/documentos/texto/tareas.txt
+Vuelve a abrirlo con nano, cambia una tarea y repite el proceso de guardado.
+Ejercicio 8. Gestionar archivos y directorios vacíos
+Crea la carpeta y los dos archivos:
+mkdir ~/practica_bash/temporal/pruebas
+touch ~/practica_bash/temporal/pruebas/archivo1.txt
+touch ~/practica_bash/temporal/pruebas/archivo2.txt
+Intenta eliminar el directorio:
+rmdir ~/practica_bash/temporal/pruebas
+¿Por qué falla? Porque rmdir solo elimina directorios vacíos.
+Elimina los archivos y después la carpeta:
+rm ~/practica_bash/temporal/pruebas/archivo1.txt
+rm ~/practica_bash/temporal/pruebas/archivo2.txt
+rmdir ~/practica_bash/temporal/pruebas
+Comprueba que ha desaparecido:
+ls ~/practica_bash/temporal
+Ejercicio 9. Organización de los archivos
+Crea lectura.txt:
+touch ~/practica_bash/documentos/lectura.txt
+Mueve resumen.txt a informes:
+mv ~/practica_bash/documentos/texto/resumen.txt ~/practica_bash/documentos/informes/
+Cambia el nombre de lectura.txt:
+mv ~/practica_bash/documentos/lectura.txt ~/practica_bash/documentos/lectura_final.txt
+Copia apuntes.txt a copias:
+cp ~/practica_bash/documentos/texto/apuntes.txt ~/practica_bash/copias/
+Comprueba el resultado:
+ls ~/practica_bash/documentos
+ls ~/practica_bash/documentos/texto
+ls ~/practica_bash/documentos/informes
+ls ~/practica_bash/copias
+tree ~/practica_bash
+Recuerda:
+mv mueve o cambia el nombre.
+cp crea una copia y mantiene el original.
+Ejercicio 10. Eliminar archivos
+Crea los tres archivos:
+touch ~/practica_bash/temporal/uno.txt
+touch ~/practica_bash/temporal/dos.txt
+touch ~/practica_bash/temporal/tres.txt
+Elimina solamente dos.txt:
+rm ~/practica_bash/temporal/dos.txt
+ls ~/practica_bash/temporal
+Intenta eliminar el directorio:
+rmdir ~/practica_bash/temporal
+Fallará porque aún contiene uno.txt y tres.txt. Elimínalos y luego elimina la carpeta:
+rm ~/practica_bash/temporal/uno.txt
+rm ~/practica_bash/temporal/tres.txt
+rmdir ~/practica_bash/temporal
+Ojo: este último comando elimina temporal, que forma parte de la estructura inicial. Si quieres conservar la estructura del ejercicio 2, no ejecutes el último rmdir; el enunciado pide eliminarla, pero eso contradice el mantenimiento de la estructura original.
+Ejercicio 11. Diferencias entre copiar y mover
+Crea el archivo y escribe su contenido:
+touch ~/practica_bash/documentos/texto/original.txt
+echo "Este es el contenido original" > ~/practica_bash/documentos/texto/original.txt
+Cópialo:
+cp ~/practica_bash/documentos/texto/original.txt ~/practica_bash/copias/
+Mueve la copia a informes:
+mv ~/practica_bash/copias/original.txt ~/practica_bash/documentos/informes/
+Comprueba las ubicaciones:
+ls ~/practica_bash/documentos/texto
+ls ~/practica_bash/documentos/informes
+Modifica solo la versión que está en informes:
+echo "Contenido modificado" >> ~/practica_bash/documentos/informes/original.txt
+Compara los contenidos:
+cat ~/practica_bash/documentos/texto/original.txt
+cat ~/practica_bash/documentos/informes/original.txt
+La versión original conserva su contenido, mientras que la copia movida tiene una línea adicional. Esto demuestra que cp genera dos archivos independientes.
+Bloque 3. Permisos de archivos y scripts ejecutables
+Ejercicio 12. Consultar los permisos
+Crea prueba.sh:
+touch ~/practica_bash/scripts/prueba.sh
+Muestra sus permisos:
+ls -l ~/practica_bash/scripts/prueba.sh
+Consulta el manual:
+man chmod
+Un resultado habitual para un archivo vacío recién creado es:
+-rw-r--r-- 1 usuario usuario 0 ... prueba.sh
+Los permisos son rw-r--r--, es decir:
+Propietario: rw- → puede leer y escribir.
+Grupo: r-- → puede leer.
+Otros usuarios: r-- → pueden leer.
+Los permisos iniciales pueden variar según la configuración del sistema y su umask, así que anota los que realmente te aparezcan.
+Ejercicio 13. Modificar permisos
+Concede ejecución al propietario:
+chmod u+x ~/practica_bash/scripts/prueba.sh
+ls -l ~/practica_bash/scripts/prueba.sh
+Retira escritura al grupo:
+chmod g-w ~/practica_bash/scripts/prueba.sh
+ls -l ~/practica_bash/scripts/prueba.sh
+Concede lectura a los demás usuarios:
+chmod o+r ~/practica_bash/scripts/prueba.sh
+ls -l ~/practica_bash/scripts/prueba.sh
+Finalmente, establece exactamente los permisos solicitados:
+chmod 754 ~/practica_bash/scripts/prueba.sh
+ls -l ~/practica_bash/scripts/prueba.sh
+El resultado final es:
+Usuario
+Permisos simbólicos
+Valor
+Propietario
+rwx
+7
+Grupo
+r-x
+5
+Otros
+r--
+4
+
+Por tanto, la representación simbólica es rwxr-xr-- y la numérica es 754.
+Ejercicio 14. Primer script ejecutable
+Crea el script:
+nano ~/practica_bash/scripts/saludo.sh
+Escribe este código:
+#!/bin/bash
+echo "¡Bienvenido a mi práctica de Bash!"
+echo "El script se ha ejecutado correctamente."
+Guarda con Ctrl + O, Enter y sal con Ctrl + X.
+Concede permiso de ejecución:
+chmod u+x ~/practica_bash/scripts/saludo.sh
+Ejecútalo:
+~/practica_bash/scripts/saludo.sh
+Para modificar el mensaje, vuelve a abrirlo:
+nano ~/practica_bash/scripts/saludo.sh
+Cambia el texto de los echo, guarda y vuelve a ejecutar el script.
+#!/bin/bash indica qué intérprete debe ejecutar el archivo.
+Bloque 4. Scripts Bash: variables, parámetros y condicionales
+En estos ejercicios, crea cada archivo con nano, pega el código indicado y guarda los cambios. Para ejecutarlo, utiliza la ruta completa o entra primero en scripts.
+cd ~/practica_bash/scripts
+Ejercicio 15. Uso de variables
+Crea el archivo:
+nano datos_usuario.sh
+Código:
+#!/bin/bash
+
+nombre="Tu nombre"
+curso="Tu curso"
+
+echo "nombre"echo"curso"
+echo "Me llamo $nombre y estudio $curso."
+Guarda y ejecuta:
+bash datos_usuario.sh
+Cambia Tu nombre y Tu curso por tus datos. Las variables almacenan valores y $nombre y $curso permiten utilizarlos en los mensajes.
+Ejercicio 16. Paso de parámetros
+Crea presentacion.sh:
+nano presentacion.sh
+Código:
+#!/bin/bash
+
+nombre="1"edad="2"
+
+echo "Hola, $nombre. Tienes $edad años."
+Prueba con tres combinaciones:
+bash presentacion.sh Ana 18
+bash presentacion.sh Pedro 20
+bash presentacion.sh Lucia 17
+$1 representa el primer parámetro.
+$2 representa el segundo parámetro.
+Así puedes cambiar los datos desde la terminal sin editar el archivo.
+Ejercicio 17. Comprobar si se han recibido parámetros
+Crea comprobar_parametros.sh:
+nano comprobar_parametros.sh
+Código:
+#!/bin/bash
+
+if [ "$#" -eq 2 ]; then
+    echo "Primer parámetro: $1"
+    echo "Segundo parámetro: $2"
+else
+    echo "Uso correcto: bash comprobar_parametros.sh nombre edad"
+fi
+Prueba las cuatro situaciones:
+bash comprobar_parametros.sh
+bash comprobar_parametros.sh Ana
+bash comprobar_parametros.sh Ana 18
+bash comprobar_parametros.sh Ana 18 extra
+$# indica cuántos parámetros se han recibido y -eq significa «igual a» en una comparación numérica.
+Solo cuando hay exactamente dos parámetros se muestran sus valores.
+Ejercicio 18. Comparar dos números
+Crea comparar.sh:
+nano comparar.sh
+Código:
+#!/bin/bash
+
+if [ "1"-gt"2" ]; then
+    echo "$1 es mayor que 2"elif["1" -lt "2"];thenecho"1 es menor que $2"
+else
+    echo "Los dos números son iguales"
+fi
+Realiza cinco pruebas:
+bash comparar.sh 8 3
+bash comparar.sh 2 7
+bash comparar.sh 5 5
+bash comparar.sh 10 4
+bash comparar.sh 1 9
+Operadores utilizados:
+-gt: mayor que.
+-lt: menor que.
+else: ejecuta el último caso cuando no se cumple ninguna condición anterior.
+Ejercicio 19. Comprobar la existencia de un archivo
+Crea comprobar_archivo.sh:
+nano comprobar_archivo.sh
+Código:
+#!/bin/bash
+
+if [ -f "1"];thenecho"Larutacorrespondeaunarchivoexistente."elif[-d"1" ]; then
+    echo "La ruta corresponde a un directorio existente."
+else
+    echo "La ruta no existe o no es un archivo ni un directorio."
+fi
+Prueba con un archivo, una carpeta y una ruta inexistente:
+bash comprobar_archivo.sh ~/practica_bash/documentos/texto/apuntes.txt
+bash comprobar_archivo.sh ~/practica_bash/documentos
+bash comprobar_archivo.sh ~/practica_bash/no_existe.txt
+-f: comprueba si existe un archivo normal.
+-d: comprueba si existe un directorio.
+elif: permite comprobar otra condición si la primera no se cumple.
+Ejercicio 20. Clasificar un número
+Crea clasificar_numero.sh:
+nano clasificar_numero.sh
+Código:
+#!/bin/bash
+
+if [ "1"-gt0];thenecho"Elnúmeroespositivo."elif["1" -lt 0 ]; then
+    echo "El número es negativo."
+else
+    echo "El número es cero."
+fi
+Prueba los tres tipos de números:
+bash clasificar_numero.sh 8
+bash clasificar_numero.sh -4
+bash clasificar_numero.sh 0
+El programa compara el parámetro con cero y muestra la clasificación correspondiente.
+Ejercicio 21. Gestión básica de archivos mediante un script
+Crea gestionar_archivo.sh:
+nano gestionar_archivo.sh
+Código:
+#!/bin/bash
+
+if [ -f "1"];thenecho"2" >> "$1"
+    echo "Texto añadido correctamente."
+else
+    echo "Error: el archivo no existe."
+fi
+Primero, crea un archivo de prueba:
+touch ~/practica_bash/documentos/texto/prueba.txt
+Añade texto al archivo existente:
+bash gestionar_archivo.sh ~/practica_bash/documentos/texto/prueba.txt "Nueva línea de texto"
+Comprueba el contenido:
+cat ~/practica_bash/documentos/texto/prueba.txt
+Prueba con un archivo inexistente:
+bash gestionar_archivo.sh ~/practica_bash/documentos/texto/no_existe.txt "Texto de prueba"
+El primer parámetro ($1) es la ruta del archivo y el segundo ($2) es el texto que se añadirá. Para este ejercicio, el texto debe ser una sola palabra o ir entre comillas si contiene espacios.
+Ejercicio 22. Comprobar si un usuario puede ejecutar un archivo
+Crea permisos_archivo.sh:
+nano permisos_archivo.sh
+Código:
+#!/bin/bash
+
+if [ ! -e "1"];thenecho"Error:larutanoexiste."elif[-x"1" ]; then
+    echo "El usuario puede ejecutar el archivo."
+else
+    echo "El usuario no tiene permiso de ejecución."
+fi
+Prueba con el propio script, un archivo sin ejecución y una ruta inexistente:
+bash permisos_archivo.sh ~/practica_bash/scripts/saludo.sh
+bash permisos_archivo.sh ~/practica_bash/documentos/texto/apuntes.txt
+bash permisos_archivo.sh ~/practica_bash/no_existe.txt
+-e comprueba si existe la ruta y -x comprueba si el usuario que ejecuta el programa tiene permiso para ejecutarla.
+Nota: si se pasa un directorio, también puede tener permiso -x; el código comprueba permisos de la ruta, no exclusivamente de archivos normales.
+Bloque 5. Ejercicios de integración
+Ejercicio 23. Copias de seguridad
+Crea el archivo:
+nano copia_seguridad.sh
+Escribe este código:
+#!/bin/bash
+
+if [ "#"-ne2];thenecho"Error:debesindicarelarchivodeorigenyeldirectoriodedestino."echo"Uso:bashcopiaseguridad.sharchivodestino"elif[!-f"1" ]; then
+    echo "Error: el archivo de origen no existe o no es un archivo normal."
+elif [ ! -d "2"];thenecho"Error:eldirectoriodedestinonoexiste."elifcp"1" "$2"; then
+    echo "Copia de seguridad realizada correctamente."
+else
+    echo "Error: no se pudo realizar la copia."
+fi
+Guarda y ejecuta las siguientes pruebas.
+1. Preparar un archivo de origen y un destino:
+touch ~/practica_bash/documentos/texto/origen.txt
+mkdir -p ~/practica_bash/copias/seguridad
+2. Probar una copia correcta:
+bash copia_seguridad.sh ~/practica_bash/documentos/texto/origen.txt ~/practica_bash/copias/seguridad
+3. Probar con parámetros insuficientes:
+bash copia_seguridad.sh
+4. Probar con un archivo inexistente:
+bash copia_seguridad.sh ~/practica_bash/no_existe.txt ~/practica_bash/copias/seguridad
+5. Probar con un directorio de destino inexistente:
+bash copia_seguridad.sh ~/practica_bash/documentos/texto/origen.txt ~/practica_bash/destino_inexistente
+6. Comprobar que la copia existe:
+ls ~/practica_bash/copias/seguridad
+Explicación:
+$# -ne 2: comprueba que no se hayan recibido exactamente dos parámetros.
+-f "$1": comprueba que el origen sea un archivo normal existente.
+-d "$2": comprueba que el destino sea un directorio existente.
+cp "$1" "$2": realiza la copia.
+elif: permite comprobar cada posible error antes de intentar copiar.
+Ejercicio 24. Proyecto final: organizador de documentos
+El objetivo es crear un programa que reciba un directorio de origen, uno de destino y el nombre de un archivo que se quiere copiar.
+Crea el archivo:
+nano organizador.sh
+Pega el siguiente código:
+#!/bin/bash
+
+if [ "#"-ne3];thenecho"Error:debesindicartresparámetros."echo"Uso:bashorganizador.shorigendestinoarchivo"elif[!-d"1" ]; then
+    echo "Error: el directorio de origen no existe."
+elif [ ! -d "2"];thenecho"Error:eldirectoriodedestinonoexiste."elif[!-f"1/3"];thenecho"Error:elarchivonoexisteeneldirectoriodeorigen."elseecho"Archivosdeldirectoriodeorigen:"ls"1"
+
+    if cp "1/3" "$2/"; then
+        echo "Operación realizada correctamente."
+        echo "Archivo copiado: $3"
+    else
+        echo "Error: no se pudo copiar el archivo."
+    fi
+fi
+Guarda con Ctrl + O, confirma con Enter y sal con Ctrl + X.
+Paso 1. Dale permiso de ejecución:
+chmod u+x organizador.sh
+Paso 2. Prepara los directorios y un archivo de prueba:
+mkdir -p ~/practica_bash/origen_prueba
+mkdir -p ~/practica_bash/destino_prueba
+touch ~/practica_bash/origen_prueba/documento.txt
+Paso 3. Prueba una operación correcta:
+./organizador.sh ~/practica_bash/origen_prueba ~/practica_bash/destino_prueba documento.txt
+Deberías ver el listado de archivos del origen y un mensaje de confirmación.
+Paso 4. Comprueba que se ha copiado:
+ls ~/practica_bash/destino_prueba
+Paso 5. Prueba con rutas inexistentes:
+./organizador.sh ~/practica_bash/no_existe ~/practica_bash/destino_prueba documento.txt
+./organizador.sh ~/practica_bash/origen_prueba ~/practica_bash/no_existe documento.txt
+Paso 6. Prueba con parámetros insuficientes:
+./organizador.sh ~/practica_bash/origen_prueba
+El programa debe mostrar un mensaje de error en cada caso y no intentar copiar el archivo cuando las comprobaciones fallen.
+¿Qué debes entender de este último ejercicio?
+Elemento
+Para qué sirve
+$1
+Ruta del directorio de origen.
+$2
+Ruta del directorio de destino.
+$3
+Nombre del archivo que se quiere copiar.
+$#
+Número de parámetros recibidos.
+-d
+Comprueba si existe un directorio.
+-f
+Comprueba si existe un archivo normal.
+ls
+Muestra los archivos del origen.
+cp
+Copia el archivo al destino.
+if, elif, else
+Controlan las condiciones y los errores.
+
+Chuleta final para estudiar Bash
+Estos son los comandos y conceptos que más vas a utilizar en los 24 ejercicios.
+Comando o expresión
+Significado
+ls
+Mostrar contenido.
+cd
+Cambiar de directorio.
+mkdir
+Crear directorios.
+touch
+Crear archivos vacíos.
+nano
+Editar archivos.
+cat
+Mostrar contenido de archivos.
+echo
+Mostrar o escribir texto.
+>
+Escribir reemplazando el contenido.
+>>
+Añadir texto al final.
+cp
+Copiar.
+mv
+Mover o renombrar.
+rm
+Eliminar archivos.
+rmdir
+Eliminar directorios vacíos.
+chmod
+Modificar permisos.
+$1, $2, $3
+Acceder a parámetros.
+$#
+Contar parámetros.
+-eq, -ne
+Igual y distinto, respectivamente, en comparaciones numéricas.
+-gt, -lt
+Mayor y menor que.
+-f, -d, -e, -x
+Comprobar archivo, directorio, existencia y permiso de ejecución.
+
+Consejo: realiza los ejercicios en orden y comprueba cada resultado antes de continuar. Ten especial cuidado con rm y rmdir, y recuerda que, si un script recibe texto con espacios como parámetro, debes escribirlo entre comillas.
+
+
+root@ubuntu:~$ mkdir practica_bash
+root@ubuntu:~$ cd~/practica_bash
+bash: cd~/practica_bash: No such file or directory
+root@ubuntu:~$ 
+root@ubuntu:~$ mkdir -p ejemplos_busqueda
+root@ubuntu:~$ 
+root@ubuntu:~$ echo"Bash permite automatizar tareas" >> ejemplos_busqueda/bash.txt
+echoBash permite automatizar tareas: command not found
+root@ubuntu:~$ echo ^C
+root@ubuntu:~$ ^C
+root@ubuntu:~$ echo "Bash permite automatizar tareas" >> ejemplos_busqueda/bash.txt
+root@ubuntu:~$ echo "Linux permite gestionar archivos" >> ejemplos_
